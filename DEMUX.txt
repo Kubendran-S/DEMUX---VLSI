@@ -1,0 +1,40 @@
+/////////// DEMUX - CODE ///////////////
+
+module demux1to2(
+  input i,
+  input sel,
+  output y,
+  output x
+   );
+   
+   assign y = (~sel) & i; 
+   assign x = sel & i ;
+   
+endmodule
+
+
+/////////////// TEST BENCH ///////////////////////
+
+module demux1to2_tb ;
+
+reg i; 
+reg sel; 
+wire y;
+wire x;
+
+demux1to2 uut (.i(i),
+                .sel(sel),
+                .y(y),
+                .x(x)
+                
+                );
+                
+initial begin
+    i = 0; sel = 0; #10;
+    i = 1; sel = 0; #10;
+    i = 0; sel = 1; #10;
+    i = 1; sel = 1; #10;
+
+    $finish;
+end
+endmodule
